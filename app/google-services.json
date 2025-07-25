@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "858453570350",
+    "project_id": "aclients-d07b8",
+    "storage_bucket": "aclients-d07b8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:858453570350:android:1c234393e3da1bbb7300bf",
+        "android_client_info": {
+          "package_name": "com.draken.app_movil_pm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBa9B210fuFT54hHQCvaoMMwvCfoJE6R0w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
