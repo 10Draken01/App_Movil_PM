@@ -28,14 +28,7 @@ class ClientesViewModel(
     }
 
     fun getClientesPage(page: Int){
-
-        _isConnected.value = connectivityMonitorRepository.isCurrentlyConnected()
-        if (_isConnected.value) {
-            fetchClientes(page = page)
-        } else {
-            getLocalClientesPage(page = page)
-        }
-
+        getLocalClientesPage(page = page)
     }
 
     private fun getLocalClientesPage(page: Int) {

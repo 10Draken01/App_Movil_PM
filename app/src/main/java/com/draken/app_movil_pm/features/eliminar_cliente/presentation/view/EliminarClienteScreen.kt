@@ -29,6 +29,7 @@ import com.draken.app_movil_pm.ui.theme.Spooftrial_regular
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import com.draken.app_movil_pm.core.components.atoms.IconCustom
+import com.draken.app_movil_pm.core.components.atoms.ScreenshotProtection
 import com.draken.app_movil_pm.core.domain.model.Cliente
 import com.draken.app_movil_pm.features.eliminar_cliente.di.EliminarClienteModule
 import com.draken.app_movil_pm.features.eliminar_cliente.presentation.view.components.atoms.FormButtomCustom
@@ -46,6 +47,7 @@ fun EliminarClienteScreen(
     ),
     onNavigateToClientes: () -> Unit = {}
 ) {
+    ScreenshotProtection(sharedViewModel = sharedViewModel, enabled = true)
     // Observar el cliente seleccionado correctamente
     val selectedCliente by sharedViewModel.selectedCliente.collectAsState()
 

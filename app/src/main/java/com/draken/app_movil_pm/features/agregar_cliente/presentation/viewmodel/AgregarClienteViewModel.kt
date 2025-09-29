@@ -136,12 +136,7 @@ class AgregarClienteViewModel(
 
         try {
             _loading.value = true
-            val isConnected = connectivityMonitorRepository.isCurrentlyConnected()
-            if (isConnected) {
-                agregarAPI()
-            } else {
-                agregarLocal()
-            }
+            agregarLocal()
         } catch (e: Exception) {
             Log.e("AgregarClienteViewModel", "Error: ${e.message}")
             vibrate()

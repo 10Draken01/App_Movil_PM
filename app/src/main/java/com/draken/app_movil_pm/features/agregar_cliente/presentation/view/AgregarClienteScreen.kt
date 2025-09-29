@@ -41,8 +41,10 @@ import com.draken.app_movil_pm.core.add_cliente_service.di.AddClienteModule
 import com.draken.app_movil_pm.core.di.AppFolderModule
 import com.draken.app_movil_pm.core.di.HardwareModule
 import com.draken.app_movil_pm.core.components.atoms.FormButtomCustom
+import com.draken.app_movil_pm.core.components.atoms.ScreenshotProtection
 import com.draken.app_movil_pm.core.di.ConnectivityMonitorModule
 import com.draken.app_movil_pm.core.di.LocalClientesModule
+import com.draken.app_movil_pm.core.navigation.presentation.viewmodel.SharedDataViewModel
 import com.draken.app_movil_pm.features.agregar_cliente.presentation.view.components.organims.FormAgregarCliente
 import com.draken.app_movil_pm.features.agregar_cliente.presentation.viewmodel.AgregarClienteViewModel
 import com.draken.app_movil_pm.features.agregar_cliente.presentation.viewmodel.AgregarClienteViewModelFactory
@@ -60,8 +62,10 @@ fun AgregarClienteScreen(
             connectivityMonitorRepository = ConnectivityMonitorModule.connectivityMonitorRepository
         )
     ),
+    sharedViewModel: SharedDataViewModel,
     onNavigateToClientes: () -> Unit = {}
 ) {
+    ScreenshotProtection(sharedViewModel = sharedViewModel, enabled = true)
     var isIcon by remember { mutableStateOf<Boolean>(true) }
 
     val claveCliente by viewModel.claveCliente.collectAsState()

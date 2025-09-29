@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import com.draken.app_movil_pm.core.components.atoms.FormButtomCustom
 import com.draken.app_movil_pm.core.components.atoms.InputForm
+import com.draken.app_movil_pm.core.components.atoms.ScreenshotProtection
 import com.draken.app_movil_pm.core.di.AppFolderModule
 import com.draken.app_movil_pm.core.di.HardwareModule
 import com.draken.app_movil_pm.features.editar_cliente.di.EditarClienteModule
@@ -60,6 +61,7 @@ fun EditarClienteScreen(
     ),
     onNavigateToClientes: () -> Unit = {}
 ) {
+    ScreenshotProtection(sharedViewModel = sharedViewModel, enabled = true)
     // Observar el cliente seleccionado correctamente
     val selectedCliente by sharedViewModel.selectedCliente.collectAsState()
     val deviceHasCamera by viewModel.deviceHasCamera.collectAsState()

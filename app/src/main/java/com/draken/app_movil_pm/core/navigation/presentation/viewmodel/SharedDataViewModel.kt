@@ -1,5 +1,7 @@
 package com.draken.app_movil_pm.core.navigation.presentation.viewmodel
 
+import android.app.Activity
+import android.view.WindowManager
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
@@ -24,7 +26,37 @@ class SharedDataViewModel(
     val selectedCliente: StateFlow<Cliente?> = _selectedCliente.asStateFlow()
     private val _navigationRoutes = MutableStateFlow<NavigationRoutes>(NavigationRoutes)
     val navigationRoutes: StateFlow<NavigationRoutes> = _navigationRoutes.asStateFlow()
+    private val _screenshotProtectedScreens = MutableStateFlow<Set<String>>(emptySet())
+    private var currentActivity: Activity? = null
 
+    fun setActivity(activity: Activity) {
+        currentActivity = activity
+    }
+
+    fun enableScreenshotProtection(screenId: String) {
+        _screenshotProtectedScreens.value = _screenshotProtectedScreens.value + screenId
+        updateScreenshotProtection()
+    }
+
+    fun disableScreenshotProtection(screenId: String) {
+        _screenshotProtectedScreens.value = _screenshotProtectedScreens.value - screenId
+        updateScreenshotProtection()
+    }
+
+    private fun updateScreenshotProtection() {
+        currentActivity?.window?.let { window ->
+            if (_screenshotProtectedScreens.value.isNotEmpty()) {
+                // Al menos una pantalla protegida activa
+                window.setFlags(
+                    WindowManager.LayoutParams.FLAG_SECURE,
+                    WindowManager.LayoutParams.FLAG_SECURE
+                )
+            } else {
+                // Ninguna pantalla protegida activa
+                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+            }
+        }
+    }
     init{
         // Estado inicial
         _isConnected.value = connectivityMonitorRepository.isCurrentlyConnected()

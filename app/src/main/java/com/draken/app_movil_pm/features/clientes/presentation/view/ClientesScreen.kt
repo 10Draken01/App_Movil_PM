@@ -23,9 +23,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import com.draken.app_movil_pm.core.components.atoms.ScreenshotProtection
 import com.draken.app_movil_pm.core.di.ConnectivityMonitorModule
 import com.draken.app_movil_pm.core.di.LocalClientesModule
 import com.draken.app_movil_pm.core.domain.model.Cliente
+import com.draken.app_movil_pm.core.navigation.presentation.viewmodel.SharedDataViewModel
 import com.draken.app_movil_pm.features.clientes.di.ClientesModule
 import com.draken.app_movil_pm.features.clientes.presentation.view.components.atoms.TopBarCustom
 import com.draken.app_movil_pm.features.clientes.presentation.view.components.organims.ClienteCard
@@ -44,10 +46,12 @@ fun ClientesScreen(
             connectivityMonitorRepository = ConnectivityMonitorModule.connectivityMonitorRepository
         )
     ),
+    sharedViewModel: SharedDataViewModel,
     onNavigateToAgregarCliente: () -> Unit = {},
     onNavigateToEditarCliente: (cliente: Cliente) -> Unit = {},
     onNavigateToEliminarCliente: (cliente: Cliente) -> Unit = {}
 ) {
+    ScreenshotProtection(sharedViewModel = sharedViewModel, enabled = true)
     // Estados de paginación
     var currentPage by remember { mutableIntStateOf(1) }
     var currentSubPage by remember { mutableIntStateOf(1) }

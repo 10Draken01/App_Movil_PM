@@ -4,6 +4,6 @@
         // API AWS
         <domain includeSubdomains="false">3.226.22.159</domain>
         // Local
-        <domain includeSubdomains="false">192.168.100.7</domain>
+        <domain includeSubdomains="false">192.168.100.62</domain>
     </domain-config>
 </network-security-config>

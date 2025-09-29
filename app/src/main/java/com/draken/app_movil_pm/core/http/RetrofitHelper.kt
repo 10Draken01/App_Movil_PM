@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit
 
 object RetrofitHelper {
 
-    private const val BASE_URL = "http://192.168.100.7:8000/api/"
+    private const val BASE_URL = "http://192.168.100.62:8000/api/"
     private const val TIMEOUT = 20L
 
     private var retrofit: Retrofit? = null

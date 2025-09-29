@@ -1,8 +1,12 @@
 package com.draken.app_movil_pm.core.navigation.presentation.view
 
+import android.app.Activity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -27,6 +31,14 @@ fun AppNavigation(
         )
     )
 ) {
+    val context = LocalContext.current
+    val activity = remember(context) { context as? Activity }
+
+    // Pasar la Activity al ViewModel
+    LaunchedEffect(activity) {
+        activity?.let { sharedViewModel.setActivity(it) }
+    }
+
     val navController: NavHostController = rememberNavController()
     sharedViewModel.setNavController(navController)
     val isConnected by sharedViewModel.isConnected.collectAsState()
@@ -59,6 +71,7 @@ fun AppNavigation(
 
         composable(NavigationRoutes.CLIENTES) {
             ClientesScreen(
+                sharedViewModel = sharedViewModel,
                 onNavigateToAgregarCliente = {
                     navController.navigate(NavigationRoutes.AGREGAR_CLIENTE)
                 },
@@ -77,6 +90,7 @@ fun AppNavigation(
 
         composable(NavigationRoutes.AGREGAR_CLIENTE) {
             AgregarClienteScreen(
+                sharedViewModel = sharedViewModel,
                 onNavigateToClientes = {
                     navController.navigate(NavigationRoutes.CLIENTES) {
                         // Opcional: limpiar el stack hasta clientes
